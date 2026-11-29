@@ -10,7 +10,7 @@
 
   # Info-ZIP unzip as one binary answering to unzip, funzip and zipinfo, folded
   # by the engine on every target. Windows builds Info-ZIP's own MinGW makefile
-  # (./mingw.nix) with nixpkgs' patches.
+  # (lib.unpinUnzipWindows) with nixpkgs' patches.
   outputs = { self, unpins-lib }:
     let
       ulib = unpins-lib.lib;
@@ -24,7 +24,7 @@
       inherit self;
       name = "unzip";
       # No winManRoot: each target curates its own man to the three shipped
-      # pages (`build`'s postInstall, mingw.nix's installPhase), no graft.
+      # pages (`build`'s postInstall, lib.unpinUnzipWindows' installPhase), no graft.
       smoke = [ "-v" ];
       smokePattern = "Info-ZIP";
 
@@ -43,7 +43,7 @@
           # installs pages for unzipsfx (the self-extracting-archive stub) and
           # zipgrep (a /bin/sh wrapper) — neither of which we ship — so withMan
           # would embed them. Drop them; keep unzip/funzip/zipinfo, the set
-          # mingw.nix installs.
+          # lib.unpinUnzipWindows installs.
           postInstall = (o.postInstall or "") + ''
             for _mo in $outputs; do
               rm -f "''${!_mo}/man/man1"/unzipsfx.1* "''${!_mo}/man/man1"/zipgrep.1* \
@@ -51,6 +51,6 @@
             done
           '';
         });
-      windowsBuild = import ./mingw.nix { inherit ulib; };
+      windowsBuild = ulib.unpinUnzipWindows;
     };
 }

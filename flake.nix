@@ -37,11 +37,8 @@
         windows = true;
       };
       build = pkgs:
-        pkgs.pkgsStatic.unzip.overrideAttrs (o: {
+        (ulib.unpinUnzip pkgs).overrideAttrs (o: {
           doCheck = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
-          # configure-c-crc.patch: the C CRC on every arch (the i386 asm's
-          # table reference doesn't survive the engine's bitcode fold).
-          patches = (o.patches or [ ]) ++ [ ./configure-c-crc.patch ];
           # Curate the embedded man to the three shipped applets. nixpkgs unzip
           # installs pages for unzipsfx (the self-extracting-archive stub) and
           # zipgrep (a /bin/sh wrapper) — neither of which we ship — so withMan

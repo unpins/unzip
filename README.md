@@ -62,6 +62,5 @@ The [Releases](https://github.com/unpins/unzip/releases) page has standalone bin
   show them with `?`, as the nixpkgs build does.
 - **Tests:** unzip's `make check` runs on native builds (0 failures under
   static-musl) and is skipped on cross targets the build host can't execute.
-- **Windows** is built with Info-ZIP's own MinGW makefile (`win32/Makefile.gcc`)
-  and the same nixpkgs CVE patches. Names (CJK included), timestamps and the
+- **Windows:** the same nixpkgs CVE patches apply. Names (CJK included), timestamps and the
   read-only attribute are restored on extraction.
